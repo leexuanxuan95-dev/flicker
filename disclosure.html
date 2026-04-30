@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Flicker · Honest disclosure about how letters are generated.">
+<meta name="theme-color" content="#0E1530">
+<title>Disclosure · Flicker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="index.html" class="wordmark" style="text-decoration:none; color:inherit; border:none;"><span class="firefly"></span>Flicker</a>
+  <span class="links">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="eula.html">EULA</a>
+    <a href="disclosure.html">Disclosure</a>
+    <a href="support.html">Support</a>
+  </span>
+</nav>
+
+<main>
+  <p class="eyebrow">Honest disclosure</p>
+  <h1>Where the letters come from.</h1>
+
+  <dl class="meta">
+    <dt>Effective</dt>
+    <dd>April 30, 2026</dd>
+    <dt>Applies to</dt>
+    <dd>Flicker iOS, version 0.1</dd>
+    <dt>Status</dt>
+    <dd>Active &mdash; will be revised before the algorithm is replaced</dd>
+  </dl>
+
+  <p class="lede">In this version of Flicker, every letter you receive is generated locally on your device. There is no server. There is no other person on the other end. We want to be honest about this before you install.</p>
+
+  <hr class="divider">
+
+  <h2>1. The plain version.</h2>
+  <p>The brand promise of Flicker is that someone is awake tonight. The eventual product is two strangers, both up too late, leaving each other a single line. To get there safely, we needed to ship something that <em>feels</em> like that experience while we test the design and build the audience.</p>
+  <p>So in v0.1, when a "letter from a stranger" arrives in your inbox, the text is not from a stranger. It was assembled, on your phone, in the moment you opened the inbox, by a small algorithm we wrote. The same is true of any "reply" you receive in a conversation thread.</p>
+  <p>The algorithm draws from a curated corpus of late-night fragments we wrote ourselves. It does not use a large language model. It does not reach the internet. It runs entirely offline.</p>
+
+  <h2>2. Why we chose to do it this way.</h2>
+  <p>Three reasons:</p>
+  <ul>
+    <li><strong>Safety.</strong> An anonymous social product without users is a safer thing to launch than an anonymous social product without moderation. We can build the brand and the rules in public before we connect strangers.</li>
+    <li><strong>Honesty about scale.</strong> If we shipped a real-stranger product on day one, the inbox would be empty most nights. A user opening Flicker for the first time and finding no fireflies isn't the experience the design wants.</li>
+    <li><strong>Privacy.</strong> Without a server, there is nothing to leak, breach, subpoena, or sell. We get to keep that property as long as the algorithm is local.</li>
+  </ul>
+
+  <h2>3. What this disclosure does not change.</h2>
+  <p>Everything we say about restraint, ephemerality, and care still holds:</p>
+  <ul>
+    <li>The lines you write still never leave your phone. Nobody, including us, ever sees them.</li>
+    <li>At sunrise, your inbox and conversations are still erased.</li>
+    <li>You still cannot be tracked, profiled, advertised to, or measured.</li>
+    <li>The night-only access window, the three-letter cap, the three-round conversation cap, and the no-numbers principle are all still in force.</li>
+  </ul>
+
+  <h2>4. How the algorithm works (technical).</h2>
+  <p>For readers who want the detail: the local generator combines five short clauses drawn from independent corpora into a single message of the form <em>[time]. [state]. [body]. [detail]. [closing].</em> The combination space is approximately 373 million unique messages.</p>
+  <p>To guarantee that you never see the same message twice, the engine maintains a counter and applies a four-round Feistel network keyed by a SHA-256-derived secret. The Feistel network is a deterministic bijection on the integers <em>[0, N)</em>, so distinct counter values map to distinct combination indices. Each index is then decoded via mixed-radix arithmetic into the five corpus picks, and the parts are joined.</p>
+  <p>A small Bloom filter sits in front of this as a defense-in-depth dedup layer for the rare cases where the persistent counter is unavailable (for example, if the OS clears it).</p>
+  <p>None of this involves your text, your network, or any external service.</p>
+
+  <h2>5. The signals that mean "you," in a conversation.</h2>
+  <p>When you reply to a letter, your reply stays on your phone. The "stranger's reply" that comes back is the same kind of locally-generated text described above. We do not feed your reply to the generator; the next message is independent of your input.</p>
+
+  <h2>6. The transition plan.</h2>
+  <p>If we replace the local generator with a real-stranger network in a future version, three things will happen, in this order:</p>
+  <ol>
+    <li>This page will be updated to reflect the new architecture, with the "Effective" date changed and a clear note at the top.</li>
+    <li>A separate notice will appear inside the app the first time you open it after the update, explaining what's changing.</li>
+    <li>Real-stranger features will require explicit consent. We will not silently route your text through a server.</li>
+  </ol>
+  <p>If you do not want to participate at that point, you can keep using v0.1 (until the App Store rotates it out) or stop using Flicker. We will not retroactively re-classify any text you wrote in v0.1 as something we now hold. We never held it; the migration cannot change that.</p>
+
+  <h2>7. What "AI" means here, and doesn't.</h2>
+  <p>The local generator is not what people typically mean by "AI." It is template assembly with cryptographic permutation, not a learned model. It cannot remember anything, infer anything about you, or adapt. We mention this because Apple's review process and the App Store age questionnaire ask about AI-generated content; for the purposes of Apple's questionnaire, we describe Flicker's content as <em>algorithmically generated, non-learning, locally produced</em>.</p>
+
+  <h2>8. Reporting.</h2>
+  <p>If a generated letter contains a phrase you find offensive, long-press the letter to report it. Reports remove the letter from your device immediately and add the underlying phrase to a local "do not regenerate" list inside the app. Because no person wrote the phrase, there is no investigation against an account &mdash; but we read the reports we receive at the email below and adjust the corpus in future updates accordingly.</p>
+
+  <h2>9. Contact.</h2>
+  <p>Questions, including "is this still local?" and "when will this change?", go to <a href="mailto:jasperabundant@gmail.com">jasperabundant@gmail.com</a>.</p>
+
+</main>
+
+<footer>
+  <a href="index.html">home</a> ·
+  <a href="privacy.html">privacy</a> ·
+  <a href="terms.html">terms</a> ·
+  <a href="eula.html">eula</a> ·
+  <a href="disclosure.html">disclosure</a> ·
+  <a href="support.html">support</a>
+  <br><br>
+  &copy; 2026 Flicker.
+</footer>
+
+</body>
+</html>
